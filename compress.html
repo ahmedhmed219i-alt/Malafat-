@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضغط PDF وتقليل الحجم — ملفات | Malafat</title>
+<meta name="description" content="قلّل حجم ملف PDF داخل المتصفح بدون رفع الملف، مع مقارنة الحجم قبل وبعد بالأرقام.">
+<link rel="canonical" href="https://malafat.pages.dev/compress.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexSansArabic-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<meta name="theme-color" content="#0e6f66">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ضغط PDF وتقليل الحجم — ملفات">
+<meta property="og:description" content="قلّل حجم ملف PDF داخل المتصفح بدون رفع الملف، مع مقارنة الحجم قبل وبعد بالأرقام.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="ملفات (Malafat)">
+<meta property="og:site_name" content="ملفات (Malafat)">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0e6f66"/><path d="M20 14h16l10 10v26a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#fff"/><path d="M36 14l10 10H36z" fill="#b7ded9"/><path d="M22 34h20M22 40h14" stroke="#0e6f66" stroke-width="3" stroke-linecap="round"/></svg>
+      ملفات
+    </a>
+    <nav class="site-nav"><a href="index.html#tools">كل الأدوات</a><a href="about.html">من نحن</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">الرئيسية</a> / ضغط PDF وتقليل الحجم</p>
+  <section class="tool-head">
+    <h1>ضغط ملف PDF</h1>
+    <p class="lead">فيه طريقتين: ضغط آمن بيحافظ على النص زي ما هو، أو ضغط قوي بيحوّل الصفحات لصور وبقلّل الحجم أكتر.</p>
+  </section>
+
+  <div class="panel">
+  <label class="dropzone" id="drop">
+    <svg class="dz-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+    <strong>اختار ملف PDF</strong>
+    <span>أو اسحبه هنا</span>
+    <input id="fileInput" class="sr-only" type="file" accept="application/pdf,.pdf">
+  </label>
+  <div class="file-list" id="fileInfo"></div>
+  <div class="field-grid" style="margin-top:14px">
+    <div class="field full">
+      <label class="check"><input type="radio" name="mode" value="safe" checked> ضغط آمن — النص بيفضل نص قابل للتحديد</label>
+      <label class="check"><input type="radio" name="mode" value="strong"> ضغط قوي — الصفحات بتتحوّل صور (حجم أقل)</label>
+    </div>
+    <div class="field full" id="strongOpts" hidden>
+      <label for="quality">جودة الصور في الضغط القوي</label>
+      <select id="quality">
+        <option value="low">منخفضة — أصغر حجم (120 dpi)</option>
+        <option value="medium" selected>متوسطة — توازن (150 dpi)</option>
+        <option value="high">عالية — أوضح (200 dpi)</option>
+      </select>
+      <span class="hint">في الضغط القوي، النص بيبقى جزء من الصورة: مش هتقدر تحدد الكلام أو تدوّر عليه بعد كده.</span>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn primary block" id="run" type="button" disabled>اضغط الملف</button></div>
+  <div class="progress" id="progress"><i></i></div>
+  <p class="status" id="status"></p>
+  <div class="error" id="error" role="alert"></div>
+  <div class="result" id="result">
+    <h3 id="resTitle">تم</h3>
+    <p class="res-meta" id="resMeta"></p>
+    <button class="btn primary" id="download" type="button">تحميل الملف</button>
+  </div>
+  </div>
+<div class="privacy-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg><span>كل العملية بتحصل على جهازك — الملف مش بيترفع على أي سيرفر.</span></div>
+
+  <div class="ad-slot" data-slot-key="adsenseSlotBottom" aria-hidden="true"><div class="ad-ph">مساحة إعلانية</div></div>
+
+  <section class="section" aria-labelledby="how-title">
+    <h2 id="how-title">خطوات الاستخدام</h2>
+    <div class="prose" style="padding:16px 18px">
+      <ol style="margin:0;padding-inline-start:1.2em"><li>اختار ملف PDF.</li><li>اختار «ضغط آمن» أو «ضغط قوي» حسب حاجتك.</li><li>اضغط «اضغط الملف» واستنى المعالجة.</li><li>شوف الحجم قبل وبعد، وحمّل النسخة الأصغر.</li></ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <h2 id="faq-title">أسئلة سريعة</h2>
+    <details class="faq"><summary>ليه الحجم مش بينزل كتير في الضغط الآمن؟</summary><p>لأن الضغط الآمن بينضّف بنية الملف بس ومش بيعيد ترميز الصور. الصور الكبيرة محتاجة «الضغط القوي».</p></details><details class="faq"><summary>هل ممكن الملف يكبر؟</summary><p>أحيانًا أيوه، لو الملف الأصلي مضغوط كويس أصلًا. في الحالة دي هنقولك تستخدم الملف الأصلي زي ما هو.</p></details>
+  </section>
+
+  <section class="section" aria-labelledby="related-title">
+    <h2 id="related-title">أدوات تانية</h2>
+    <div class="tool-grid"><a class="tool-card" href="merge.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h6l4 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M14 4v4h4"/></svg></span><span><h3>دمج ملفات PDF</h3><p>ادمج عدة ملفات PDF في ملف واحد مجانًا، داخل المتصفح وبدون رفع أي ملف. رتّب الم…</p></span></a><a class="tool-card" href="split.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h6l4 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M14 4v4h4"/></svg></span><span><h3>تقسيم PDF واستخراج صفحات</h3><p>استخرج نطاق صفحات من ملف PDF أو حوّل كل صفحة إلى ملف منفصل، داخل المتصفح وبدون…</p></span></a><a class="tool-card" href="images-to-pdf.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h6l4 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M14 4v4h4"/></svg></span><span><h3>تحويل الصور إلى PDF</h3><p>حوّل صور JPG وPNG إلى ملف PDF واحد، مع ترتيب الصور واختيار مقاس الصفحة والهامش…</p></span></a><a class="tool-card" href="pdf-to-images.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h6l4 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M14 4v4h4"/></svg></span><span><h3>تحويل PDF إلى صور JPG</h3><p>حوّل صفحات PDF إلى صور JPG أو PNG بجودة تختارها، داخل المتصفح وبدون رفع الملف،…</p></span></a></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-links" aria-label="روابط الموقع">
+      <a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">الشروط والأحكام</a><a href="sitemap.xml">خريطة الموقع</a>
+    </nav>
+    <p class="footer-note">© <span id="year">2026</span> ملفات · Malafat. كل الأدوات تشتغل في متصفحك، وملفاتك لا تُرفع لأي سيرفر.</p>
+  </div>
+</footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="assets/js/pdfjs.js"></script>
+<script src="assets/js/compress.js"></script>
+</body>
+</html>
