@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://malafat.pages.dev/sitemap.xml
+Sitemap: https://malafat-cfs.pages.dev/sitemap.xml

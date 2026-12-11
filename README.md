@@ -1,7 +1,7 @@
 # ملفات — Malafat
 
 موقع عربي (RTL) لأدوات PDF، **ستاتيك بالكامل**: كل أداة شغّالة جوه المتصفح، ومفيش سيرفر بيستقبل أي ملف.
-اللينك المستهدف: **https://malafat.pages.dev**
+اللينك المستهدف: **https://malafat-cfs.pages.dev**
 
 ---
 
@@ -31,7 +31,7 @@
 4. هيطلعلك لينك زي `random-name-123.netlify.app` — **افتحه، ده موقعك شغّال**.
 5. اعمل حساب مجاني بجيميلك واضغط **Claim site** عشان اللينك يفضل معاك وتقدر تغيّره لـ `malafat.netlify.app`.
 
-> بعد كده تقدر تربط دومين، أو تنقل المشروع على Cloudflare Pages (تحت) وتستخدم `malafat.pages.dev`.
+> بعد كده تقدر تربط دومين، أو تنقل المشروع على Cloudflare Pages (تحت) وتستخدم `malafat-cfs.pages.dev`.
 
 ---
 
@@ -39,9 +39,9 @@
 
 1. اعمل حساب على [dash.cloudflare.com](https://dash.cloudflare.com).
 2. من القائمة الجانبية: **Workers & Pages** ← **Create** ← تبويب **Pages** ← **Upload assets**.
-3. اكتب اسم المشروع: `malafat` (ده اللي بيحدد اللينك `malafat.pages.dev`).
+3. اكتب اسم المشروع: `malafat` (ده اللي بيحدد اللينك `malafat-cfs.pages.dev`).
 4. اسحب مجلد الموقع كله (أو اختار **Select from computer** واختار الملفات كلها).
-5. اضغط **Deploy site**، واستنى لحد ما يقول **Success**. اللينك: `https://malafat.pages.dev`.
+5. اضغط **Deploy site**، واستنى لحد ما يقول **Success**. اللينك: `https://malafat-cfs.pages.dev`.
 
 كل مرة تعدّل حاجة: نفس الصفحة ← **Create new deployment** ← ارفع المجلد تاني. الأسماء ممكن تتغيّر شوية في لوحة التحكم، بس الترتيب هو ده.
 
@@ -65,13 +65,13 @@
 
 **على Netlify:** Site settings ← **Domain management** ← **Add custom domain**، وبعدها اتبع القيم اللي Netlify بيعرضها في DNS (أو غيّر الـ Nameservers لـ Netlify DNS).
 
-> بعد ربط الدومين، افتح **`index.html`** وابحث عن `malafat.pages.dev` واستبدله بدومينك في: كل ملفات HTML (لينك `canonical`)، `sitemap.xml`، `robots.txt`، و`assets/js/config.js`. أي محرر نصوص فيه Find & Replace في كل الملفات بيعملها في ثانية.
+> بعد ربط الدومين، افتح **`index.html`** وابحث عن `malafat-cfs.pages.dev` واستبدله بدومينك في: كل ملفات HTML (لينك `canonical`)، `sitemap.xml`، `robots.txt`، و`assets/js/config.js`. أي محرر نصوص فيه Find & Replace في كل الملفات بيعملها في ثانية.
 
 ---
 
 ## إضافة أدسنس (بعد ما يبقى فيه زوار ومحتوى)
 
-1. قدّم على [adsense.google.com](https://adsense.google.com) ← **Sites** ← ضيف `malafat.pages.dev` (أو دومينك).
+1. قدّم على [adsense.google.com](https://adsense.google.com) ← **Sites** ← ضيف `malafat-cfs.pages.dev` (أو دومينك).
 2. جوجل بيطلب مراجعة الموقع. عشان تنجح بسرعة: الموقع لازم يكون فيه محتوى حقيقي (الأدوات + الصفحات النصية موجودة)، وسياسة خصوصية (موجودة)، و`ads.txt` (موجود).
 3. لو طلبوا **Site verification**، فيه طريقتين: `ads.txt` (جاهز، بس ضيف سطر الناشر جواه) أو ميتا تاج تحطه في `<head>` في `index.html`.
 4. بعد القبول هتاخد معرّف ناشر شكله `ca-pub-0000000000000000`. افتح **`assets/js/config.js`** وحطّه في `adsenseClient`.
@@ -132,7 +132,7 @@ vendor/                    المكتبات محليًا: pdf-lib, PDF.js, JSZip
 
 - **الخط:** بدّل ملفات `assets/fonts/` وعدّل `@font-face` في أول `assets/css/style.css` ومتغيّر `--font`.
 - **الألوان:** أول ٣٥ سطر في `assets/css/style.css` (`--brand`, `--bg`, `--ink` …).
-- **البريد:** ابحث عن `contact@malafat.pages.dev` في `about.html` و`privacy.html` و`terms.html` وحط بريدك الحقيقي (مهم لأدسنس).
+- **البريد:** ابحث عن `contact@malafat-cfs.pages.dev` في `about.html` و`privacy.html` و`terms.html` وحط بريدك الحقيقي (مهم لأدسنس).
 - **إضافة أداة جديدة:** انسخ أي صفحة أداة، وضيف كارت في `index.html`، وسكربتك في `assets/js/`.
 
 ## اللي اتختبر
